@@ -1,0 +1,17 @@
+opencv-python
+av
+redis>=5.0.0
+pydantic>=2.5.0
+numpy
+PyYAML
+prometheus-client
+loguru
+requests
+pytest
+onnxruntime-gpu; platform_system == "Linux" or extra == "gpu"
+onnxruntime; platform_system == "Darwin"
+insightface
+dotenv
+psutil
+websocket-client
+watchdog

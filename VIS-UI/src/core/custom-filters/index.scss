@@ -1,0 +1,45 @@
+.filter-con {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  // @include respond-to("small") {
+  //   flex-wrap: wrap;
+  // }
+}
+.filter-form {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+}
+.chip-com-con {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  p {
+    margin: 0px;
+    font-size: 12px;
+    color: #242533;
+  }
+}
+.purple-bg {
+  background-color: #e9e8fc;
+}
+.orange-bg {
+  background-color: #faf3e1;
+}
+.ticket-filter-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+@media screen and (max-width: 1024px) {
+  .filter-con {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

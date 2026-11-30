@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "VIS-AI Hospital Setup (verified APIs)",
+    "description": "Requests verified against VIS-backend source. Headcount and unauthorized-access camera policy are intentionally excluded because the current camera APIs do not validate those fields. Set variables in a private Postman environment; do not save real secrets in this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "hospitalName", "value": "<Hospital Name>" },
+    { "key": "prefix", "value": "<UNIQUE_PREFIX>" },
+    { "key": "adminName", "value": "<Admin Name>" },
+    { "key": "adminEmail", "value": "<Admin Email>" },
+    { "key": "adminPassword", "value": "<Set privately>" },
+    { "key": "adminCode", "value": "<Employee Code>" },
+    { "key": "accessToken", "value": "" },
+    { "key": "orgId", "value": "" },
+    { "key": "branchName", "value": "<Existing Branch Name>" },
+    { "key": "branchId", "value": "" },
+    { "key": "cameraId", "value": "" },
+    { "key": "cameraIp", "value": "<Camera IP>" },
+    { "key": "rtspPort", "value": "554" },
+    { "key": "cameraUser", "value": "<Camera User>" },
+    { "key": "cameraPasswordEncoded", "value": "<URL-encoded password>" },
+    { "key": "streamPath", "value": "<Vendor-specific stream path>" }
+  ],
+  "item": [
+    {
+      "name": "1. Create hospital organization and initial admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"{{hospitalName}}\",\n  \"prefix\": \"{{prefix}}\",\n  \"userName\": \"{{adminName}}\",\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\",\n  \"code\": \"{{adminCode}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/v1/auth/new-org",
+        "description": "Verified route. Creates organization, Admin role, SECURITY department, first user, and default categories. Response is the created user and includes orgId; API key is not returned. Treat endpoint exposure as a backend security gap."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "if (body.orgId) pm.collectionVariables.set('orgId', body.orgId);", "if (body.email) pm.collectionVariables.set('adminEmail', body.email);", "pm.test('Organization onboarding returned a user and orgId', () => pm.expect(body.orgId).to.be.a('string'));"] } }]
+    },
+    {
+      "name": "2. Log in as initial admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/v1/auth/login",
+        "description": "Login returns user and tokens. Saves tokens.access.token for subsequent protected requests."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "if (body.tokens && body.tokens.access) pm.collectionVariables.set('accessToken', body.tokens.access.token);", "if (body.user && body.user.orgId) pm.collectionVariables.set('orgId', body.user.orgId);", "pm.test('Login returned an access token', () => pm.expect(body.tokens.access.token).to.be.a('string'));"] } }]
+    },
+    {
+      "name": "3. Create branch",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"{{branchName}}\",\n  \"description\": \"Hospital branch\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/v1/branches",
+        "description": "Requires Settings:Admin. The camera record stores branch name, not branchId."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "const branch = body.branch || body.data || body;", "const id = branch.id || branch._id;", "if (id) pm.collectionVariables.set('branchId', id);", "pm.test('Branch response includes an identifier', () => pm.expect(id).to.be.a('string'));"] } }]
+    },
+    {
+      "name": "4. Create basic camera",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Hospital camera\",\n  \"status\": \"online\",\n  \"location\": \"<Building / room / view>\",\n  \"branch\": \"{{branchName}}\",\n  \"floor\": \"<Floor>\",\n  \"block\": \"<Block>\",\n  \"site\": \"hospital\",\n  \"cameraType\": \"indoor\",\n  \"resolution\": \"1080p\",\n  \"ipAddress\": \"{{cameraIp}}\",\n  \"rtspPort\": {{rtspPort}},\n  \"credentials\": {\n    \"userName\": \"{{cameraUser}}\",\n    \"password\": \"<Camera password>\"\n  },\n  \"tags\": [\"fire-smoke\"]\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/v1/cameras",
+        "description": "Requires Cameras:Write. The API supports camera metadata and credentials. It does not build cameraPath from IP/credentials, so configure the vendor RTSP URL in the next request. Do not place production credentials in a shared collection."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "const camera = body.camera || body.data || body;", "const id = camera.id || camera._id;", "if (id) pm.collectionVariables.set('cameraId', id);", "pm.test('Camera response includes an identifier', () => pm.expect(id).to.be.a('string'));"] } }]
+    },
+    {
+      "name": "5. Set camera RTSP path and Fire/Smoke configuration",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"cameraPath\": \"rtsp://{{cameraUser}}:{{cameraPasswordEncoded}}@{{cameraIp}}:{{rtspPort}}/{{streamPath}}\",\n  \"fireSmoke\": {\n    \"onnx\": \"/opt/visai/models/fire_smoke.onnx\",\n    \"inputSize\": [800, 800],\n    \"conf\": 0.25,\n    \"iou\": 0.45,\n    \"labels\": [\"fire\", \"default\", \"smoke\"],\n    \"targetFps\": 8,\n    \"coolDown\": 30\n  }\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/v1/cameras/{{cameraId}}",
+        "description": "Requires Cameras:Write. Verified update fields include cameraPath and fireSmoke. `coolDown` is stored but the current agent API adapter hard-codes its own 30-second value. The ONNX path must exist on the agent host."
+      }
+    },
+    {
+      "name": "6. Read camera back",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/cameras/{{cameraId}}",
+        "description": "Requires Cameras:Read. Confirm saved cameraPath and fireSmoke. Headcount is not an accepted camera API field; configure it only by following the guide's carefully scoped MongoDB procedure."
+      }
+    },
+    {
+      "name": "7. List branches (verify)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/branches",
+        "description": "Requires Settings:Read. Use this to verify branch creation."
+      }
+    }
+  ]
+}

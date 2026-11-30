@@ -1,0 +1,46 @@
+const express = require("express");
+const authRoute = require("./auth.route");
+const userRoute = require("./user.route");
+const cameraRoute = require("./camera.route");
+const incidentRoute = require("./incident.route");
+const complianceRoute = require("./compliance.route");
+const roleRoute = require("./role.route");
+const auditRoute = require("./audit.route");
+const dashboardRoute = require("./dashboard.route");
+const searchRoute = require("./search.route");
+const organisationRoute = require("./organisation.route");
+const attendanceLogRoute = require("./attendance-log.route");
+// const stageConfigRoute = require("./stage-config.route");
+const shiftsRoute = require("./shifts.route");
+const departmentRoute = require("./department.route");
+const reportsRoute = require("./reports.route");
+const categoryRoute = require("./category.route");
+const cameraSetRoute = require("./camera-set.route");
+const unAuthorizedAccessRoute = require("./unauthorized-access.route");
+const monitoringRoute = require("./monitoring.route");
+const branchRoute = require("./branch.route");
+
+const router = express.Router();
+
+router.use("/auth", authRoute);
+router.use("/users", userRoute);
+router.use("/cameras", cameraRoute);
+router.use("/incidents", incidentRoute);
+router.use("/compliance", complianceRoute);
+router.use("/roles", roleRoute);
+router.use("/audit-logs", auditRoute);
+router.use("/dashboard", dashboardRoute);
+router.use("/search", searchRoute);
+router.use("/organisation", organisationRoute);
+router.use("/attendance-log", attendanceLogRoute);
+// router.use("/stage-config", stageConfigRoute);
+router.use("/shifts", shiftsRoute);
+router.use("/departments", departmentRoute);
+router.use("/reports", reportsRoute);
+router.use("/category", categoryRoute);
+router.use("/camera-set", cameraSetRoute);
+router.use("/unauthorized-access", unAuthorizedAccessRoute);
+router.use("/monitoring", monitoringRoute);
+router.use("/branches", branchRoute);
+
+module.exports = router;

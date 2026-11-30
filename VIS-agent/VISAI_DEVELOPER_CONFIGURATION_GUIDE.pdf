@@ -1,0 +1,795 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4639 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 18 Tf 48 772 Td (VIS AI Developer Configuration Guide) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 738 Td (For: Developers and deployment engineers) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 726 Td (Reviewed: 21 October 2026) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 714 Td (Purpose: The manual setup steps needed to run the application, first locally and then in) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 702 Td (production.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 14 Tf 48 675 Td (The two things to prepare) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 645 Td (For each deployment, prepare these two areas:) Tj ET
+0.10 0.31 0.62 rg
+51 623 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 626 Td (Camera record: the camera's RTSP URL and the use cases assigned to it.) Tj ET
+0.10 0.31 0.62 rg
+51 611 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 614 Td (Agent host: model files, attendance photos and database, plus writable) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 602 Td (log/evidence folders.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 583 Td (The local setup uses a JSON file for camera/model settings. Production gets camera settings) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 571 Td (from the backend. These are separate workflows; a change in the local JSON does not update) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 559 Td (production.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 14 Tf 48 532 Td (A. Local demo setup) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 494 Td (A1. Configure the camera and selected models) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 466 Td (Run the local agent with:) Tj ET
+0.94 0.96 0.99 rg 42 444 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 447 Td (./run_local_test.sh) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 420 Td (This reads config/local_test_state.json. In that file:) Tj ET
+0.10 0.31 0.62 rg
+51 398 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 401 Td (tenants[].cameras[] defines the test camera ID, status, RTSP/video source, and) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 389 Td (selected model IDs.) Tj ET
+0.10 0.31 0.62 rg
+51 374 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 377 Td (The top-level models object defines the settings for those model IDs.) Tj ET
+0.10 0.31 0.62 rg
+51 362 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 365 Td (redis_url defines which local Redis instance the workers use.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 346 Td (Example camera selection:) Tj ET
+0.94 0.96 0.99 rg 42 324 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 327 Td ({) Tj ET
+0.94 0.96 0.99 rg 42 311 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 314 Td (  "id": "<LOCAL_CAMERA_ID>",) Tj ET
+0.94 0.96 0.99 rg 42 298 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 301 Td (  "status": "online",) Tj ET
+0.94 0.96 0.99 rg 42 285 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 288 Td (  "rtsp": "rtsp://<user>:<encoded-password>@<camera-ip>:554/<stream>",) Tj ET
+0.94 0.96 0.99 rg 42 272 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 275 Td (  "models": [) Tj ET
+0.94 0.96 0.99 rg 42 259 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 262 Td (    {"id": "local-headcount"},) Tj ET
+0.94 0.96 0.99 rg 42 246 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 249 Td (    {"id": "local-firesmoke"},) Tj ET
+0.94 0.96 0.99 rg 42 233 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 236 Td (    {"id": "local-attendance"}) Tj ET
+0.94 0.96 0.99 rg 42 220 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 223 Td (  ]) Tj ET
+0.94 0.96 0.99 rg 42 207 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 210 Td (}) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 183 Td (Only include the model IDs this camera should run. Their settings must exist under the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 171 Td (top-level models key. Local headcount settings can use a short aggregation_interval for) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 159 Td (testing; the current local configuration uses 60 seconds. The API-mode worker defaults to 900) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 147 Td (seconds when no interval is passed.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 120 Td (A2. Prepare attendance employee photos) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 92 Td (Attendance recognizes faces using InsightFace \(buffalo_l\). It does not use a VIS AI) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 80 Td (attendance ONNX file. First create one folder for each employee. Name each folder with the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 68 Td (employee's exact code, then put that employee's photos directly inside it:) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5495 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.94 0.96 0.99 rg 42 777 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 780 Td (VIS-agent/) Tj ET
+0.94 0.96 0.99 rg 42 764 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 767 Td (  models/) Tj ET
+0.94 0.96 0.99 rg 42 751 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 754 Td (    train/) Tj ET
+0.94 0.96 0.99 rg 42 738 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 741 Td (      EMP001/) Tj ET
+0.94 0.96 0.99 rg 42 725 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 728 Td (        front.jpg) Tj ET
+0.94 0.96 0.99 rg 42 712 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 715 Td (        side.jpg) Tj ET
+0.94 0.96 0.99 rg 42 699 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 702 Td (      EMP002/) Tj ET
+0.94 0.96 0.99 rg 42 686 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 689 Td (        front.jpg) Tj ET
+0.94 0.96 0.99 rg 42 673 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 676 Td (        side.jpg) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 649 Td (Use approved photos with one clear face per picture. Do not put photos inside another nested) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 637 Td (folder. The folder name becomes the employee key in the attendance database and should match) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 625 Td (the employee code used by the application.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 606 Td (Set the local attendance model values in config/local_test_state.json:) Tj ET
+0.94 0.96 0.99 rg 42 584 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 587 Td ("local-attendance": {) Tj ET
+0.94 0.96 0.99 rg 42 571 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 574 Td (  "id": "local-attendance",) Tj ET
+0.94 0.96 0.99 rg 42 558 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 561 Td (  "type": "attendance",) Tj ET
+0.94 0.96 0.99 rg 42 545 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 548 Td (  "train_dir": "models/train",) Tj ET
+0.94 0.96 0.99 rg 42 532 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 535 Td (  "db_path": "models/employee_db_local_test.pkl",) Tj ET
+0.94 0.96 0.99 rg 42 519 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 522 Td (  "base_db_path": "models/employee_db.pkl",) Tj ET
+0.94 0.96 0.99 rg 42 506 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 509 Td (  "threshold": 0.41,) Tj ET
+0.94 0.96 0.99 rg 42 493 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 496 Td (  "log_dir": "./logs/attendance",) Tj ET
+0.94 0.96 0.99 rg 42 480 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 483 Td (  "target_fps": 1.0) Tj ET
+0.94 0.96 0.99 rg 42 467 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 470 Td (}) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 443 Td (Add local-attendance to the test camera's models list. train_dir is the parent of the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 431 Td (employee-code folders. db_path is the writable database the worker loads and updates. In) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 419 Td (local mode, if that file does not exist, base_db_path can seed it from an existing database) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 407 Td (before the worker adds/updates people from the photo folders.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 380 Td (A3. What the agent does with the attendance files) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 352 Td (When the attendance worker starts:) Tj ET
+0.10 0.31 0.62 rg
+51 330 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 333 Td (It loads the existing db_path if the file exists.) Tj ET
+0.10 0.31 0.62 rg
+51 318 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 321 Td (If db_path is missing, local mode can copy the optional base_db_path database.) Tj ET
+0.10 0.31 0.62 rg
+51 306 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 309 Td (It reads each employee-code folder in train_dir, finds faces, and creates an) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 297 Td (embedding for each employee.) Tj ET
+0.10 0.31 0.62 rg
+51 282 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 285 Td (It saves the result to db_path.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 266 Td (If you choose a new db_path filename, the agent creates that file from the seed database) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 254 Td (and/or valid photo folders. It cannot recreate employees whose only copy was in a deleted) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 242 Td (pickle. Back up existing employee databases before replacing them. Removing an employee's) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 230 Td (photo folder does not necessarily delete that employee from an already existing pickle.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 211 Td (Restart the local agent after editing the JSON or adding photos. Check attendance logs for) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 199 Td (the face model loading, employee codes added, and database saved messages. Provide approved) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 187 Td (employee photos and protect both the photos and pickle as sensitive data.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 14 Tf 48 160 Td (B. Production setup) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 122 Td (B1. Prepare the agent host first) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 94 Td (Install the reviewed agent release on the machine that can reach the hospital cameras.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 82 Td (Transfer the approved model artifacts separately from Git and create service-owned, writable) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 70 Td (data folders.) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5443 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 780 Td (Typical required files:) Tj ET
+0.10 0.31 0.62 rg
+51 758 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 761 Td (models/count.onnx for headcount.) Tj ET
+0.10 0.31 0.62 rg
+51 746 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 749 Td (models/fire_smoke.onnx for fire/smoke.) Tj ET
+0.10 0.31 0.62 rg
+51 734 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 737 Td (Optional OSNet ReID weights when headcount ReID is enabled.) Tj ET
+0.10 0.31 0.62 rg
+51 722 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 725 Td (InsightFace buffalo_l weights/cache for attendance. Prepare the cache before an) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 713 Td (offline deployment.) Tj ET
+0.10 0.31 0.62 rg
+51 698 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 701 Td (Approved attendance photo folders and a writable attendance database path, if) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 689 Td (attendance is enabled.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 670 Td (Camera tampering/disconnection detection is implemented in agent code and has no separate) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 658 Td (model file. Logs and local evidence also need writable persistent locations if the deployed) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 646 Td (setup stores them on the agent.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 627 Td (Set the agent service environment with production values for HERITAGE_BASE_URL,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 615 Td (HERITAGE_API_BASE, WS_URL, ORG_ID, HERITAGE_API_KEY, REDIS_URL, and approved upload paths.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 603 Td (Keep secrets in the deployment secret store. The agent fetches its production camera list) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 591 Td (from GET /v1/cameras/cam-info; it does not use config/local_test_state.json as the production) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 579 Td (source.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 552 Td (B2. Create the camera record in the UI) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 524 Td (Use Cameras ? Add Camera to create the basic record: name, location, branch, floor, block,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 512 Td (site, camera type, IP address, RTSP port, resolution, status, tags, and camera credentials.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 493 Td (The current UI does not expose the full RTSP URL or use-case settings. After creating the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 481 Td (record, use the camera ID for the configuration step below. Set the camera online only when) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 469 Td (its stream is reachable.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 442 Td (B3. Set the RTSP URL and use cases) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 414 Td (Camera create/update APIs:) Tj ET
+0.94 0.96 0.99 rg 42 392 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 395 Td (POST /v1/cameras) Tj ET
+0.94 0.96 0.99 rg 42 379 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 382 Td (PUT /v1/cameras/<CAMERA_ID>) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 355 Td (Use an administrator's signed-in JWT with camera write permission. The agent API key is not) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 343 Td (the administrator JWT. Set cameraPath to the full RTSP URL. Password characters reserved by) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 331 Td (URLs must be percent-encoded.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 312 Td (The camera API does not expose every setting in the MongoDB camera model. Use the notes below) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 300 Td (to see what can be configured through Postman today and where manual work or a code change is) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 288 Td (still needed.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 261 Td (Fire and smoke) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 233 Td (The camera API accepts the fireSmoke object. The backend validator and MongoDB model accept) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 221 Td (the three labels expected by the agent, in this order: fire, default, smoke.) Tj ET
+0.10 0.31 0.62 rg
+51 199 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 202 Td (default keeps the model output channels aligned. It is not an incident category.) Tj ET
+0.10 0.31 0.62 rg
+51 187 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 190 Td (Only fire and smoke detections can create incidents.) Tj ET
+0.10 0.31 0.62 rg
+51 175 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 178 Td (The backend schema and validation were updated to accept default for this model.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 151 Td (Attendance) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 123 Td (The camera API accepts some fields in the attendance object. The MongoDB camera model has) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 111 Td (additional fields for entry/exit behavior and zones, but the current create/update validators) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 99 Td (omit fields such as type and exitZoneConfig.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 80 Td (Add the missing fields to both camera validators before relying on Postman to configure the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 68 Td (complete attendance workflow. Until then, verify the saved camera record and the agent's) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 56 Td (/v1/cameras/cam-info response.) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 5349 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 772 Td (Headcount) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 744 Td (The MongoDB camera model includes headCount, but the camera create/update API validators do) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 732 Td (not accept it. The current manual setup is to update that camera document directly in) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 720 Td (MongoDB. The agent mapping also does not currently forward aggLogDir or a custom aggregation) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 708 Td (interval.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 681 Td (Unauthorized access) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 653 Td (The MongoDB camera model includes unauthorizedAccess, and separate backend APIs manage) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 641 Td (unauthorized-access alert records. The camera create/update API does not accept the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 629 Td (per-camera access policy. A direct MongoDB edit can store a blacklist, but the current agent) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 617 Td (mapping drops the per-camera allowed list and restricted zone. This is not a complete) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 605 Td (production configuration path; the backend API and agent mapping need to be aligned.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 586 Td (After updating through Postman, read the camera record back and confirm that the response and) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 574 Td (saved document contain the fields. The backend validator strips unknown fields, so a) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 562 Td (successful HTTP response alone does not prove a field was saved.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 535 Td (B4. Configure attendance photos on the production agent) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 507 Td (Use the same folder arrangement as local testing, but store it in the persistent data) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 495 Td (directory on the production agent host:) Tj ET
+0.94 0.96 0.99 rg 42 473 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 476 Td (/opt/visai/data/attendance/train/) Tj ET
+0.94 0.96 0.99 rg 42 460 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 463 Td (  EMP001/) Tj ET
+0.94 0.96 0.99 rg 42 447 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 450 Td (    front.jpg) Tj ET
+0.94 0.96 0.99 rg 42 434 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 437 Td (    side.jpg) Tj ET
+0.94 0.96 0.99 rg 42 421 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 424 Td (  EMP002/) Tj ET
+0.94 0.96 0.99 rg 42 408 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 411 Td (    front.jpg) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 384 Td (Set the camera's attendance paths to the agent paths, for example:) Tj ET
+0.94 0.96 0.99 rg 42 362 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 365 Td ("attendance": {) Tj ET
+0.94 0.96 0.99 rg 42 349 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 352 Td (  "name": "attendance",) Tj ET
+0.94 0.96 0.99 rg 42 336 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 339 Td (  "type": "entry",) Tj ET
+0.94 0.96 0.99 rg 42 323 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 326 Td (  "trainDir": "/opt/visai/data/attendance/train",) Tj ET
+0.94 0.96 0.99 rg 42 310 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 313 Td (  "dbPath": "/var/lib/visai/attendance/employee_db.pkl",) Tj ET
+0.94 0.96 0.99 rg 42 297 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 300 Td (  "logDir": "/var/log/visai/attendance",) Tj ET
+0.94 0.96 0.99 rg 42 284 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 287 Td (  "threshold": 0.45) Tj ET
+0.94 0.96 0.99 rg 42 271 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 274 Td (}) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 247 Td (For an exit camera use "type": "exit" and set the correct direction/zone after validating the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 235 Td (camera view. The worker builds/updates the face database from employee-code folders and) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 223 Td (writes to dbPath. Ensure the service account can read photos and write the database. Back up) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 211 Td (and protect the database. The current agent API adapter does not pass base_db_path, so) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 199 Td (production must use an existing complete dbPath or have that seed behavior added and) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 187 Td (verified.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 160 Td (B5. Configure headcount in MongoDB \(current workaround\)) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 132 Td (The backend's camera API currently strips headCount. A developer can add it directly to the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 120 Td (camera document in the correct MongoDB database and cameras collection:) Tj ET
+0.94 0.96 0.99 rg 42 98 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 101 Td (db.cameras.updateOne\() Tj ET
+0.94 0.96 0.99 rg 42 85 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 88 Td (  { _id: "<CAMERA_ID>", orgId: "<ORG_ID>" },) Tj ET
+0.94 0.96 0.99 rg 42 72 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 75 Td (  {) Tj ET
+0.94 0.96 0.99 rg 42 59 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 62 Td (    $set: {) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 6111 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.94 0.96 0.99 rg 42 777 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 780 Td (      headCount: {) Tj ET
+0.94 0.96 0.99 rg 42 764 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 767 Td (        onnx: "/opt/visai/models/count.onnx",) Tj ET
+0.94 0.96 0.99 rg 42 751 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 754 Td (        confThreshold: 0.3,) Tj ET
+0.94 0.96 0.99 rg 42 738 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 741 Td (        logDir: "/var/log/visai/headcount/realtime",) Tj ET
+0.94 0.96 0.99 rg 42 725 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 728 Td (        aggLogDir: "/var/log/visai/headcount/aggregate",) Tj ET
+0.94 0.96 0.99 rg 42 712 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 715 Td (        targetFps: 6) Tj ET
+0.94 0.96 0.99 rg 42 699 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 702 Td (      }) Tj ET
+0.94 0.96 0.99 rg 42 686 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 689 Td (    }) Tj ET
+0.94 0.96 0.99 rg 42 673 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 676 Td (  }) Tj ET
+0.94 0.96 0.99 rg 42 660 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 663 Td (\)) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 636 Td (Back up the document first. Use both camera ID and organization ID in the filter, then check) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 624 Td (matchedCount/modifiedCount and read the field back. The agent adapter currently forwards the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 612 Td (ONNX path, confidence, log directory, and target FPS; it does not forward aggLogDir or an) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 600 Td (aggregation interval. The worker defaults to 900 seconds \(15 minutes\) for API mode unless the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 588 Td (adapter is changed to pass an interval.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 12 Tf 48 561 Td (B6. Unauthorized-access configuration: what MongoDB can and cannot do) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 533 Td (Current support) Tj ET
+0.10 0.31 0.62 rg
+51 511 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 514 Td (MongoDB: A direct update can store a blacklist. For the agent to read it, the raw) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 502 Td (field must use the snake_case form unauthorized_access.blacklisted_people.) Tj ET
+0.10 0.31 0.62 rg
+51 487 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 490 Td (Allowlist and zone: The current agent builds these under a nested cameras list,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 478 Td (but the supervisor reads them from the top level. They do not reach the detector) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 466 Td (reliably.) Tj ET
+0.10 0.31 0.62 rg
+51 451 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 454 Td (Field names: The backend model uses camelCase \(unauthorizedAccess,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 442 Td (blacklistedPeople, cameraId, allowedPeople\). The agent adapter reads snake_case) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 430 Td (\(unauthorized_access, blacklisted_people, camera_id, allowed_people\). Writing only) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 418 Td (the camelCase model shape to MongoDB will not fix the mismatch.) Tj ET
+0.10 0.31 0.62 rg
+51 403 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 406 Td (Backend API: Camera create/update validation does not accept the camera policy) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 394 Td (field. Unauthorized-access APIs manage alert records and workflow; they do not) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 382 Td (configure camera employee policies.) Tj ET
+0.10 0.31 0.62 rg
+51 367 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 370 Td (UI: There are no camera policy controls.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 351 Td (Development-only blacklist example) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 332 Td (This raw MongoDB update can be used to check blacklist delivery to the attendance worker:) Tj ET
+0.94 0.96 0.99 rg 42 310 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 313 Td (db.cameras.updateOne\() Tj ET
+0.94 0.96 0.99 rg 42 297 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 300 Td (  { _id: "<CAMERA_ID>", orgId: "<ORG_ID>" },) Tj ET
+0.94 0.96 0.99 rg 42 284 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 287 Td (  {) Tj ET
+0.94 0.96 0.99 rg 42 271 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 274 Td (    $set: {) Tj ET
+0.94 0.96 0.99 rg 42 258 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 261 Td (      unauthorized_access: {) Tj ET
+0.94 0.96 0.99 rg 42 245 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 248 Td (        enabled: true,) Tj ET
+0.94 0.96 0.99 rg 42 232 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 235 Td (        blacklisted_people: [) Tj ET
+0.94 0.96 0.99 rg 42 219 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 222 Td (          { employee_code: "EMP-900", employee_name: "Test Employee" }) Tj ET
+0.94 0.96 0.99 rg 42 206 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 209 Td (        ]) Tj ET
+0.94 0.96 0.99 rg 42 193 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 196 Td (      }) Tj ET
+0.94 0.96 0.99 rg 42 180 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 183 Td (    }) Tj ET
+0.94 0.96 0.99 rg 42 167 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 170 Td (  }) Tj ET
+0.94 0.96 0.99 rg 42 154 510 13 re f
+0.15 0.19 0.25 rg
+BT /F3 8 Tf 48 157 Td (\)) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 130 Td (Before using it, back up the development document. Then verify the field appears in) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 118 Td (/v1/cameras/cam-info and the attendance worker log receives the blacklist. This bypasses) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 106 Td (Mongoose validation. It does not configure an allowlist or restricted zone, so it is not) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 94 Td (complete camera-specific authorization.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 75 Td (Work required for full production support) Tj ET
+0.10 0.31 0.62 rg
+51 53 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 56 Td (Accept and validate the policy in both camera create and update APIs.) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 4502 >>
+stream
+0.08 0.23 0.48 rg 0 806 595 36 re f
+BT /F2 10 Tf 1 1 1 rg 48 818 Td (VIS AI  |  DEVELOPER CONFIGURATION GUIDE) Tj ET
+0.10 0.31 0.62 rg
+51 777 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 780 Td (Add camera policy controls to the UI or provide a supported admin endpoint.) Tj ET
+0.10 0.31 0.62 rg
+51 765 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 768 Td (Align backend field names with the agent mapping.) Tj ET
+0.10 0.31 0.62 rg
+51 753 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 756 Td (Pass enabled, allowed_people, blacklisted_people, and zone through the supervisor) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 744 Td (to the attendance detector.) Tj ET
+0.10 0.31 0.62 rg
+51 729 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 732 Td (Test allowed, unlisted, and blacklisted employees on a live camera.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 713 Td (The local JSON flow can configure access policy for local testing. Production needs the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 701 Td (changes above before the same per-camera behavior is supported.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 14 Tf 48 674 Td (C. After configuration: verify the live flow) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 644 Td (For each camera, verify these points:) Tj ET
+0.10 0.31 0.62 rg
+51 622 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 625 Td (Camera record: status is online; cameraPath contains the correct RTSP URL.) Tj ET
+0.10 0.31 0.62 rg
+51 610 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 613 Td (Agent configuration: /v1/cameras/cam-info returns the camera under the expected) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 601 Td (organization.) Tj ET
+0.10 0.31 0.62 rg
+51 586 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 589 Td (Capture: agent logs show frames arriving from the RTSP stream.) Tj ET
+0.10 0.31 0.62 rg
+51 574 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 577 Td (Inference: the requested worker loads and processes frames without restarting.) Tj ET
+0.10 0.31 0.62 rg
+51 562 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 565 Td (Event: the backend receives the expected event with the correct camera,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 553 Td (organization, and category.) Tj ET
+0.10 0.31 0.62 rg
+51 538 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 541 Td (Evidence: the image/video opens in the UI. A file saved only on the agent disk is) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 529 Td (not automatically available to the browser.) Tj ET
+0.10 0.31 0.62 rg
+51 514 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 517 Td (Database/API read-back: for MongoDB, confirm the update result and reread the) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 505 Td (document; for API updates, confirm the response retained the fields.) Tj ET
+0.10 0.31 0.62 rg
+BT /F2 14 Tf 48 478 Td (Developer files to check) Tj ET
+0.10 0.31 0.62 rg
+51 445 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 448 Td (Local configuration: config/local_test_state.json, run_local_test.sh.) Tj ET
+0.10 0.31 0.62 rg
+51 433 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 436 Td (Production camera fetch/mapping: control/api_client.py.) Tj ET
+0.10 0.31 0.62 rg
+51 421 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 424 Td (Worker startup/configuration: control/supervisor_service.py.) Tj ET
+0.10 0.31 0.62 rg
+51 409 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 412 Td (Attendance enrollment/database: services/attendance_inference_service.py,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 400 Td (visai_common/attendance_model.py.) Tj ET
+0.10 0.31 0.62 rg
+51 385 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 388 Td (Headcount windowing: services/headcount_inference_service.py.) Tj ET
+0.10 0.31 0.62 rg
+51 373 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 376 Td (Fire/smoke inference: services/fire_smoke_inference_service.py.) Tj ET
+0.10 0.31 0.62 rg
+51 361 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 364 Td (Capture and tampering: services/capture_service.py.) Tj ET
+0.10 0.31 0.62 rg
+51 349 3 3 re f
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 352 Td (Backend camera fields and API validation: src/models/camera.model.js,) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 60 340 Td (src/validations/camera.validation.js.) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 321 Td (Keep this guide aligned with the deployed code. When adding a setting, update the Mongo) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 309 Td (schema, create and update validators, UI/API, agent mapping, runtime worker, and) Tj ET
+0.13 0.15 0.18 rg
+BT /F1 9 Tf 48 297 Td (documentation together.) Tj ET
+0.55 0.58 0.64 rg
+BT /F1 8 Tf 48 24 Td (VIS AI Developer Configuration Guide) Tj ET
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000155 00000 n 
+0000000225 00000 n 
+0000000300 00000 n 
+0000000368 00000 n 
+0000000514 00000 n 
+0000005205 00000 n 
+0000005351 00000 n 
+0000010898 00000 n 
+0000011046 00000 n 
+0000016542 00000 n 
+0000016690 00000 n 
+0000022092 00000 n 
+0000022240 00000 n 
+0000028404 00000 n 
+0000028552 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+33107
+%%EOF

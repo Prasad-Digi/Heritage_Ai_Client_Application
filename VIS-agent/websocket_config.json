@@ -1,0 +1,13 @@
+{
+  "websocket": {
+    "enabled": true,
+    "url": "wss://api-vai.heritageaiofficial.com/ws/",
+    "org_id": "c31bd826-c37f-4304-966d-63d314dbcdcc",
+    "auto_reconnect": true,
+    "timeout": 5
+  },
+  "api": {
+    "base_url": "http://localhost:4000",
+    "auth_token": "abcasdfgh"
+  }
+} 

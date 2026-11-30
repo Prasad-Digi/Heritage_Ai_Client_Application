@@ -1,0 +1,81 @@
+{
+    "redis_url":  "redis://127.0.0.1:6379/0",
+    "tenants":  [
+                    {
+                        "id":  "REPLACE_WITH_ORG_ID",
+                        "cameras":  [
+                                        {
+                                            "id":  "REPLACE_WITH_FIRE_CAMERA_ID",
+                                            "status":  "online",
+                                            "rtsp":  "rtsp://\u003cUSERNAME\u003e:\u003cPASSWORD\u003e@\u003cCAMERA_HOST\u003e:\u003cRTSP_PORT\u003e/\u003cSTREAM_PATH\u003e",
+                                            "target_h":  720,
+                                            "slots":  8,
+                                            "unauthorized_access":  {
+                                                                        "enabled":  true
+                                                                    },
+                                            "models":  [
+                                                           {
+                                                               "id":  "local-headcount"
+                                                           },
+                                                           {
+                                                               "id":  "local-firesmoke"
+                                                           }
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "REPLACE_WITH_CAMERA_ID",
+                                            "status":  "online",
+                                            "rtsp":  "rtsp://\u003cUSERNAME\u003e:\u003cPASSWORD\u003e@\u003cCAMERA_HOST\u003e:\u003cRTSP_PORT\u003e/\u003cSTREAM_PATH\u003e",
+                                            "target_h":  720,
+                                            "slots":  8,
+                                            "unauthorized_access":  {
+                                                                        "enabled":  true
+                                                                    },
+                                            "models":  [
+                                                           {
+                                                               "id":  "local-headcount"
+                                                           },
+                                                           {
+                                                               "id":  "local-attendance"
+                                                           }
+                                                       ]
+                                        }
+                                    ]
+                    }
+                ],
+    "models":  {
+                   "local-headcount":  {
+                                           "id":  "local-headcount",
+                                           "type":  "headcount",
+                                           "onnx_path":  "models/count.onnx",
+                                           "conf_threshold":  0.3,
+                                           "target_fps":  6,
+                                           "enable_reid":  false,
+                                           "aggregation_interval":  60
+                                       },
+                   "local-firesmoke":  {
+                                           "id":  "local-firesmoke",
+                                           "type":  "firesmoke",
+                                           "onnx":  "models/fire_smoke.onnx",
+                                           "labels":  [
+                                                          "fire",
+                                                          "default",
+                                                          "smoke"
+                                                      ],
+                                           "conf":  0.3,
+                                           "fire_min_consecutive_detections":  1,
+                                           "target_fps":  6,
+                                           "log_dir":  "./logs/firesmoke"
+                                       },
+                   "local-attendance":  {
+                                            "id":  "local-attendance",
+                                            "type":  "attendance",
+                                            "train_dir":  "models/train",
+                                            "db_path":  "models/employee_db_local_test.pkl",
+                                            "base_db_path":  "models/employee_db.pkl",
+                                            "threshold":  0.41,
+                                            "log_dir":  "./logs/attendance",
+                                            "target_fps":  1.0
+                                        }
+               }
+}
